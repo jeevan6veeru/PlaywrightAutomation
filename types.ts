@@ -1,4 +1,4 @@
 export const TYPES = {
     Page: Symbol.for("Page"),
-    IoranageHrmsLoginPage: Symbol.for("IorangeHrmsLoginPage"),
+    IorangeHrmsLoginPage: Symbol.for("IorangeHrmsLoginPage"),
 }

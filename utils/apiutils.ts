@@ -29,10 +29,20 @@ export class apiUtils {
         });
  
         const orderResponseJson = await orderResponse.json();
-        console.log(orderResponseJson);
-        const orderId = orderResponseJson.orders[0];
-        response.orderId = orderId;
- 
+        console.log("Order Response:", orderResponseJson);
+        
+        // Handle the response - the order ID might be in different properties
+        if (orderResponseJson.orders && orderResponseJson.orders.length > 0) {
+            response.orderId = orderResponseJson.orders[0];
+        } else if (orderResponseJson.orderId) {
+            response.orderId = orderResponseJson.orderId;
+        } else if (orderResponseJson._id) {
+            response.orderId = orderResponseJson._id;
+        } else {
+            console.error("Order ID not found in response:", orderResponseJson);
+            throw new Error("Failed to extract order ID from response");
+        }
+        
         return response;
     }
 }

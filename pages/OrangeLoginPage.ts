@@ -1,15 +1,12 @@
 import { Page } from "@playwright/test";
-import { injectable, inject } from "inversify";
+import { injectable } from "inversify";
 import { orangeLoginLocators } from "../locators/orangeLoginLocators";
 import { IorangeHrmsLoginPage } from "../interfaces/IorangeHrmsLoginPage";
-import { TYPES } from "../types";
 
 @injectable()
 export class OrangeLoginPage implements IorangeHrmsLoginPage {
 
-    constructor(private page: Page) {
-        this.page = page;
-    }
+    page!: Page;
 
     async navigateToLoginPage(): Promise<void> {
         await this.page.goto('https://opensource-demo.orangehrmlive.com/');
